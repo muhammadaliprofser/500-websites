@@ -29,7 +29,7 @@ jobs:
           rm -rf /tmp/extract && mkdir -p /tmp/extract
           unzip -q /tmp/shop.zip -d /tmp/extract
           echo '--- Extracted top levels ---'
-          find /tmp/extract -maxdepth 2 | sort | head -n 100
+          find /tmp/extract -maxdepth 1 | sort
           mapfile -t BATCHES < <(find /tmp/extract -type d -name 'batch-*' -prune | sort)
           echo "Batches in zip: ${#BATCHES[@]}"
           printf '%s\n' "${BATCHES[@]}"
@@ -59,7 +59,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git status --short | head -n 100
+          git status --short > /tmp/status.txt; wc -l /tmp/status.txt
           if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
           git commit -m 'Replace batches and main-admin from shop.zip - 5000 websites verified'
           git push
