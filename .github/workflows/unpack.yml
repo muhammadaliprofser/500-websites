@@ -13,7 +13,8 @@ jobs:
       - name: Reassemble, unpack, build index
         run: |
           set -e
-          cat batches-21-200.zip.00 batches-21-200.zip.01 batches-21-200.zip.02 > batches-21-200.zip
+          ls -lh batches-21-200.zip.*
+          cat batches-21-200.zip.* > batches-21-200.zip
           ls -lh batches-21-200.zip
           unzip -tq batches-21-200.zip | tail -2
           rm -rf /tmp/unpack
@@ -68,7 +69,7 @@ jobs:
           open('index.html','w').write('\n'.join(out))
           print('index written',os.path.getsize('index.html'))
           PY
-          rm -f batches-21-200.zip batches-21-200.zip.00 batches-21-200.zip.01 batches-21-200.zip.02
+          rm -f batches-21-200.zip batches-21-200.zip.*
           rm -rf .github
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
