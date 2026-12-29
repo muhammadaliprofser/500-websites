@@ -10,11 +10,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Download, unpack, build index
+      - name: Reassemble, unpack, build index
         run: |
           set -e
-          gh release download upload-5000 --pattern 'batches-21-200.zip' --clobber
+          cat batches-21-200.zip.00 batches-21-200.zip.01 batches-21-200.zip.02 > batches-21-200.zip
           ls -lh batches-21-200.zip
+          unzip -tq batches-21-200.zip | tail -2
           rm -rf /tmp/unpack
           mkdir -p /tmp/unpack
           unzip -q -o batches-21-200.zip -d /tmp/unpack
@@ -67,7 +68,7 @@ jobs:
           open('index.html','w').write('\n'.join(out))
           print('index written',os.path.getsize('index.html'))
           PY
-          rm -f batches-21-200.zip
+          rm -f batches-21-200.zip batches-21-200.zip.00 batches-21-200.zip.01 batches-21-200.zip.02
           rm -rf .github
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
